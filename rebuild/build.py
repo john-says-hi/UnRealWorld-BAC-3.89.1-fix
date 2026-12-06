@@ -127,5 +127,144 @@ for fn, old in [('diy_BAC_Utility.txt', '{Cloth}  			#1.0#  	[remove] '),
     wr(p, t.replace(old, old.replace('{Cloth}', '{Bandage material}')))
 changes.append('diy_BAC_Utility.txt (Bag) and mod_diy_BAC_Toolmaking.txt (Dip net): {Cloth} changed to {Bandage material}, so they take homemade cloth, old clothes, fur or leather again (3.89 limited {Cloth} to bought cloth).')
 
+def edit(fn, pairs, what):
+    """Replace each old text exactly once in fn; stop the build if any is not found exactly once."""
+    p = os.path.join(OUT, fn)
+    t = rd(p)
+    for old, new in pairs:
+        assert t.count(old) == 1, (fn, old, t.count(old))
+        t = t.replace(old, new)
+    wr(p, t)
+    changes.append(f'{fn}: {what}')
+
+def comment_out(fn, names, what):
+    """Comment out the first recipe block with each name (header to the blank line after it)."""
+    p = os.path.join(OUT, fn)
+    ls = lines(rd(p))
+    br = block_ranges(ls)
+    for name in names:
+        a, b = br[name]
+        for k in range(a, b):
+            ls[k] = '//' + ls[k]
+    wr(p, join(ls))
+    changes.append(f'{fn}: {what}')
+
+# 6. The game crashes ("buffer overflow detected") the moment an item whose picture name
+#    is longer than 12 letters is made (tested: 13 and 14 crash, short names do not).
+#    Give the three long-named BAC pictures short names.
+for old, new in [('it-cheesebaked', 'it-chbaked'), ('ww-dry_lb_wood', 'ww-drylbwd'), ('ww-furnshell2', 'ww-furnsh2')]:
+    shutil.copyfile(os.path.join(OUT, 'truetile', old + '.png'), os.path.join(OUT, 'truetile', new + '.png'))
+    for fn in ['cookery_glossary.txt', 'OFF_EASIER_cookery_glossary.txt', 'diy_BAC_Fletching_and_Bowying.txt', 'mod_diy_BAC_Carpentry.txt']:
+        p = os.path.join(OUT, fn)
+        t = rd(p)
+        if f'[TILEGFX:{old}]' in t:
+            wr(p, t.replace(f'[TILEGFX:{old}]', f'[TILEGFX:{new}]'))
+            changes.append(f'{fn}: picture {old} renamed {new} (names over 12 letters crash the game when the item is made).')
+
+# 7. Pictures BAC names but never shipped: use the closest existing picture.
+missing = {'it-beancake': 'it-flbread', 'it-kebab': 'org-meatcut', 'it-salo': 'org-fat',
+           'it-kebabst': 'bc-shaft', 'wp-ubow': 'bc-staffbow', 'it_net': 'it-net'}
+for fn in ['cookery_glossary.txt', 'OFF_EASIER_cookery_glossary.txt', 'diy_BAC_Fletching_and_Bowying.txt', 'mod_diy_BAC_Boats.txt']:
+    p = os.path.join(OUT, fn)
+    t = rd(p)
+    done = []
+    for old, new in missing.items():
+        if f'[TILEGFX:{old}]' in t:
+            t = t.replace(f'[TILEGFX:{old}]', f'[TILEGFX:{new}]')
+            done.append(f'{old} -> {new}')
+    if done:
+        wr(p, t)
+        changes.append(f'{fn}: missing pictures replaced: {", ".join(done)}.')
+
+# 8. BAC's cooking submenus were in mod_menudef_BAC.txt, which only feeds the m[O]dded
+#    make menu, so Utility recipes, Hot smoke and Tub cooking never appeared anywhere.
+#    menudef_*.txt files add submenus to the Cookery menu. "Cutting and bait" has no recipes.
+edit('mod_menudef_BAC.txt',
+     [('.Utility recipes. \t-U- *COOKERY*\r\n.Hot smoke.\t-H-\t*COOKERY*\r\n.Tub cooking. -T- *COOKERY*\r\n.Cutting and bait. -C- *COOKERY* \r\n',
+       '// Cooking submenus moved to menudef_BAC_cookery.txt (this file only feeds the [O] menu):\r\n'
+       '//.Utility recipes. \t-U- *COOKERY*\r\n//.Hot smoke.\t-H-\t*COOKERY*\r\n//.Tub cooking. -T- *COOKERY*\r\n//.Cutting and bait. -C- *COOKERY* \r\n')],
+     'cooking submenu lines moved to menudef_BAC_cookery.txt.')
+wr(os.path.join(OUT, 'menudef_BAC_cookery.txt'), join([
+    '// BAC cooking submenus for the Cookery menu (skills [s], COOKERY).',
+    '// Moved here from mod_menudef_BAC.txt, where *COOKERY* lines do nothing.',
+    '// "Cutting and bait" is left out: BAC has no recipes for it.',
+    '',
+    '.Utility recipes.\t-U- *COOKERY*',
+    '.Hot smoke.\t-H- *COOKERY*',
+    '.Tub cooking.\t-T- *COOKERY*',
+    '',
+    '// end of file',
+    '']))
+changes.append('menudef_BAC_cookery.txt: new; puts Utility recipes (U), Hot smoke (H) and Tub cooking (T) in the Cookery menu.')
+
+# 9. Duplicates. BAC's copies of five stock recipes sit in the same Make submenus as the
+#    3.89.1 originals, so each showed twice. Shingle and Spindle are identical; BAC's
+#    Wooden stake, Staff and Wood slat are older stock versions. Keep the 3.89.1 ones.
+comment_out('diy_BAC_Lumber.txt', ['wooden stake', 'staff', 'wood slat', 'shingle'],
+            'BAC copies of Wooden stake, Staff, Wood slat and Shingle commented out (the 3.89.1 recipes stay, so each shows once in Lumber).')
+comment_out('diy_BAC_Textilecraft.txt', ['spindle'],
+            'BAC copy of Spindle commented out (the 3.89.1 recipe stays, so it shows once in Textilecraft).')
+
+# 10. Kota: biy_glossary.txt and biy_BAC_kota_hideworking.txt both define the framework, the
+#     nine walls and the doorway, so the Kota menu listed everything twice. The game finds a
+#     recipe by its name and uses the first definition it loaded (files load in alphabetical
+#     order; tested in game), so both doorway entries were always BAC's doorway, which takes
+#     a fur, leather or woollen cover from BAC's Hide and Bone menu. Keep one of each part:
+#     framework and walls from biy_glossary.txt, the doorway from the hideworking file.
+p = os.path.join(OUT, 'biy_glossary.txt')
+t = rd(p)
+old = '.Kota doorway. -D- [effort:2] *BUILDING*\t[GFX_X:9] [GFX_Y:1]\r\n{Cover for kota} [remove] \r\n{Slender trunk}  [remove] [ground]\r\n'
+assert t.count(old) == 1
+t = t.replace(old, '// BAC: the kota doorway is in biy_BAC_kota_hideworking.txt (it takes a BAC fur, leather or woollen cover)\r\n'
+              + ''.join('//' + l + '\r\n' for l in old.split('\r\n') if l))
+wr(p, t)
+changes.append('biy_glossary.txt: stock kota doorway commented out; the game only ever used BAC\'s doorway (same name, loaded first).')
+p = os.path.join(OUT, 'biy_BAC_kota_hideworking.txt')
+ls = lines(rd(p))
+n = 0
+for k, l in enumerate(ls):
+    if re.match(r'^\.(Framework|North|South|Eastern|Western|Northern|Southern|Inside)[^.]*\.', l):
+        ls[k] = '//' + l
+        n += 1
+        if l.startswith('.Framework.') and ls[k + 1].startswith('{Slender trunk} (8)'):
+            ls[k + 1] = '//' + ls[k + 1]
+assert n == 10, n
+wr(p, join(ls))
+changes.append('biy_BAC_kota_hideworking.txt: duplicate framework and walls commented out (biy_glossary.txt has them); its doorway stays.')
+
+# 11. Recipes that could never be made.
+edit('mod_diy_BAC_Clothing.txt', [('.Nettle cloak.\t\t\t/60/ *CLOTHCRAFT*', '.Nettle cloak.\t"Cloak"\t\t/60/ *CLOTHCRAFT*')],
+     'Nettle cloak now built on the game\'s cloak (there is no "nettle cloak" base item, so it never showed).')
+edit('mod_diy_BAC_Toolmaking.txt', [('.Adze head.  [effort:4]', '.Adze head. "Carving axe head" [effort:4]')],
+     'Adze head now built on the carving axe head (there is no "adze head" base item, so it never showed and Haft an adze could not be made).')
+edit('diy_BAC_Hafting.txt', [('{Short spear head}\t[remove]', '{Small spear head}\t[remove]'), ('{Spear handle} \t\t[remove]', '{Spear haft} \t\t[remove]')],
+     'Haft a short spear now takes BAC\'s small spear head and the game\'s spear haft (nothing made a "short spear head" or "spear handle").')
+# (BAC's {Herbs} lines stay as they are: 3.89.1 still has the Herbs category,
+#  "Flowers and leaves of various plants", and its own Green soup requires it.)
+edit('mod_diy_BAC_Boneworking.txt', [('{Teeth} (4) [optional]', '{Tooth} (4) [optional]')],
+     'Animal headdress: optional {Teeth} changed to the game\'s Tooth category.')
+
+# 12. it-biscuit.png carries a broken colour profile (iCCP chunk); libpng prints
+#     "known incorrect sRGB profile" every time the game starts. Drop that chunk only;
+#     the picture data is untouched.
+import struct, zlib
+p = os.path.join(OUT, 'truetile', 'it-biscuit.png')
+d = open(p, 'rb').read()
+assert d[:8] == b'\x89PNG\r\n\x1a\n'
+out, i, dropped = [d[:8]], 8, 0
+while i < len(d):
+    n, = struct.unpack('>I', d[i:i + 4])
+    typ = d[i + 4:i + 8]
+    chunk = d[i:i + 12 + n]
+    assert zlib.crc32(chunk[4:8 + n]) & 0xffffffff == struct.unpack('>I', chunk[8 + n:12 + n])[0]
+    if typ == b'iCCP':
+        dropped += 1
+    else:
+        out.append(chunk)
+    i += 12 + n
+assert dropped == 1
+open(p, 'wb').write(b''.join(out))
+changes.append('truetile/it-biscuit.png: broken colour profile chunk removed (libpng warned about it at every start).')
+
 open(os.path.join(OUT, 'CHANGES_build.txt'), 'w').write('\n'.join(changes) + '\n')
 print('\n'.join(changes))

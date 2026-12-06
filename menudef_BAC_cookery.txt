@@ -1,0 +1,9 @@
+// BAC cooking submenus for the Cookery menu (skills [s], COOKERY).
+// Moved here from mod_menudef_BAC.txt, where *COOKERY* lines do nothing.
+// "Cutting and bait" is left out: BAC has no recipes for it.
+
+.Utility recipes.	-U- *COOKERY*
+.Hot smoke.	-H- *COOKERY*
+.Tub cooking.	-T- *COOKERY*
+
+// end of file

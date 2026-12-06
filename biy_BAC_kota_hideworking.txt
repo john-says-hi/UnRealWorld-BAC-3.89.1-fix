@@ -4,18 +4,18 @@
 
 [SUBMENU_START:kota]
 
-.Framework. [effort:3]	*BUILDING* 	 	-F-	/30/	[assist:3]	%20%	|-1|	 [GFX_X:2] [GFX_Y:1]
-{Slender trunk} (8) [remove] [ground]
+//.Framework. [effort:3]	*BUILDING* 	 	-F-	/30/	[assist:3]	%20%	|-1|	 [GFX_X:2] [GFX_Y:1]
+//{Slender trunk} (8) [remove] [ground]
 
-.North-west corner of a kota. [effort:2]  *BUILDING*  [GFX_X:5] [GFX_Y:0]   [assist:3]  |+1|  /15/   %10%  
-.Northern wall of a kota. [effort:2]      *BUILDING*  [GFX_X:6] [GFX_Y:0]   [assist:3]  |+1|  /15/   %10%
-.North-east corner of a kota. [effort:2]  *BUILDING*	[GFX_X:7] [GFX_Y:0] [assist:3]  |+1|  /15/   %10%
-.Western wall of a kota. [effort:2]	  *BUILDING*	[GFX_X:5] [GFX_Y:1] [assist:3]  |+1|  /15/   %10%
-.Inside of a kota. [effort:2] 		  *BUILDING*	[GFX_X:6] [GFX_Y:1] [assist:3]  |+1|  /15/   %10%
-.Eastern wall of a kota. [effort:2]	  *BUILDING*	[GFX_X:7] [GFX_Y:1] [assist:3]  |+1|  /15/   %10%
-.South-west corner of a kota. [effort:2]  *BUILDING*	[GFX_X:5] [GFX_Y:2] [assist:3]  |+1|  /15/   %10%
-.Southern wall of a kota. [effort:2]	  *BUILDING*	[GFX_X:6] [GFX_Y:2] [assist:3]  |+1|  /15/   %10%
-.South-east corner of a kota. [effort:2]  *BUILDING*	[GFX_X:7] [GFX_Y:2] [assist:3]  |+1|  /15/   %10%
+//.North-west corner of a kota. [effort:2]  *BUILDING*  [GFX_X:5] [GFX_Y:0]   [assist:3]  |+1|  /15/   %10%  
+//.Northern wall of a kota. [effort:2]      *BUILDING*  [GFX_X:6] [GFX_Y:0]   [assist:3]  |+1|  /15/   %10%
+//.North-east corner of a kota. [effort:2]  *BUILDING*	[GFX_X:7] [GFX_Y:0] [assist:3]  |+1|  /15/   %10%
+//.Western wall of a kota. [effort:2]	  *BUILDING*	[GFX_X:5] [GFX_Y:1] [assist:3]  |+1|  /15/   %10%
+//.Inside of a kota. [effort:2] 		  *BUILDING*	[GFX_X:6] [GFX_Y:1] [assist:3]  |+1|  /15/   %10%
+//.Eastern wall of a kota. [effort:2]	  *BUILDING*	[GFX_X:7] [GFX_Y:1] [assist:3]  |+1|  /15/   %10%
+//.South-west corner of a kota. [effort:2]  *BUILDING*	[GFX_X:5] [GFX_Y:2] [assist:3]  |+1|  /15/   %10%
+//.Southern wall of a kota. [effort:2]	  *BUILDING*	[GFX_X:6] [GFX_Y:2] [assist:3]  |+1|  /15/   %10%
+//.South-east corner of a kota. [effort:2]  *BUILDING*	[GFX_X:7] [GFX_Y:2] [assist:3]  |+1|  /15/   %10%
 .Kota doorway. -D- [effort:2] *BUILDING*	[GFX_X:9] [GFX_Y:1]
 {Slender trunk}  [remove] [ground]
 {* cover} [remove] 'Kota cover'

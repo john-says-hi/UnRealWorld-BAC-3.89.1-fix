@@ -76,8 +76,8 @@
 [BLUNT_ATTACK:3]
 
 .Haft a short spear. "Spear" [effort:1] [phys:arms, hands]  *CARPENTRY* 	/45/	[NOPAUSE]
-{Short spear head}	[remove]
-{Spear handle} 		[remove]
+{Small spear head}	[remove]
+{Spear haft} 		[remove]
 {Knife} <Small knife>
 {Hammering tool} [noquality]
 [NAME:Short spear]

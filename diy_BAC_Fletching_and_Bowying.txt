@@ -198,7 +198,7 @@
 {Tiller}			 [noquality] [ground]
 [MATERIAL:wood]
 [WEIGHT:3]
-[TILEGFX:wp-ubow]
+[TILEGFX:bc-staffbow]
 
 
 // Woodworking mod notes
@@ -255,7 +255,7 @@
 {Axe} <Carving axe> '+to trim flaws' [wearpct:20]
 [MATERIAL:wood]
 [WEIGHT:30]
-[TILEGFX:ww-dry_lb_wood]
+[TILEGFX:ww-drylbwd]
 
 .Unfinished hardwood longbow. "firewood" [effort:1] [phys:arms,hands] *BOWYER* /6h/ \16h\ |2|
 {Dry Quarter Log} 	[remove] [ground] '+to be taken to a tiller, tune, and shape bow'

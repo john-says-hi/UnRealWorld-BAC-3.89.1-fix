@@ -17,9 +17,10 @@
 .South-west corner of a kota. [effort:2]  *BUILDING*	[GFX_X:5] [GFX_Y:2] [assist:3]  |+1|  /15/   %10%
 .Southern wall of a kota. [effort:2]	  *BUILDING*	[GFX_X:6] [GFX_Y:2] [assist:3]  |+1|  /15/   %10%
 .South-east corner of a kota. [effort:2]  *BUILDING*	[GFX_X:7] [GFX_Y:2] [assist:3]  |+1|  /15/   %10%
-.Kota doorway. -D- [effort:2] *BUILDING*	[GFX_X:9] [GFX_Y:1]
-{Cover for kota} [remove] 
-{Slender trunk}  [remove] [ground]
+// BAC: the kota doorway is in biy_BAC_kota_hideworking.txt (it takes a BAC fur, leather or woollen cover)
+//.Kota doorway. -D- [effort:2] *BUILDING*	[GFX_X:9] [GFX_Y:1]
+//{Cover for kota} [remove] 
+//{Slender trunk}  [remove] [ground]
 
 [SUBMENU_END:kota]
 

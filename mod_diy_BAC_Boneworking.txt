@@ -97,7 +97,7 @@
 .Animal headdress. "Fur cap" [effort:2] [effort:2]	[phys:hands]	*CLOTHCRAFT*	/3h/ %0% [NOPAUSE]
 {Animal hide}  #3# [remove] [name:%s Animal Headdress]
 {Bone} (4) [optional] [remove] '+optional bone'
-{Teeth} (4) [optional] [remove] '+optional teeth'
+{Tooth} (4) [optional] [remove] '+optional teeth'
 {Antler} (2) [optional] [remove] '+optional antler'
 {Thin cordage} =6= [remove] 
 //'+to tie for head and parts'

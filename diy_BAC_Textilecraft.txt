@@ -3,10 +3,10 @@
 [SUBMENU_START:textilecraft]
 
 
-.Spindle. [effort:1] [phys:hands,one-armed] *CARPENTRY*	/2h/	%30%	|-1|  [noquality] -I-
-{Wooden stake} [remove] 
-{Axe or carving knife} [wearpct:30] '+for rough cutting'
-{Knife}
+//.Spindle. [effort:1] [phys:hands,one-armed] *CARPENTRY*	/2h/	%30%	|-1|  [noquality] -I-
+//{Wooden stake} [remove] 
+//{Axe or carving knife} [wearpct:30] '+for rough cutting'
+//{Knife}
 
 // MODDED:
 

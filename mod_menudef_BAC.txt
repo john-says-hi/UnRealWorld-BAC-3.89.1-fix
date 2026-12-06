@@ -17,10 +17,11 @@
 .Smithing.		-S- *MAKE*
 .Toolmaking.		-D- *MAKE*
 .Boats.			-B- *MAKE*
-.Utility recipes. 	-U- *COOKERY*
-.Hot smoke.	-H-	*COOKERY*
-.Tub cooking. -T- *COOKERY*
-.Cutting and bait. -C- *COOKERY* 
+// Cooking submenus moved to menudef_BAC_cookery.txt (this file only feeds the [O] menu):
+//.Utility recipes. 	-U- *COOKERY*
+//.Hot smoke.	-H-	*COOKERY*
+//.Tub cooking. -T- *COOKERY*
+//.Cutting and bait. -C- *COOKERY* 
 
 
 // Removed Menus for reference

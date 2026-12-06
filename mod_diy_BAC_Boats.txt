@@ -39,7 +39,7 @@
 [PRICE:0.5]
 [MATERIAL:wood]
 [TYPE:tool]
-[TILEGFX:it_net]
+[TILEGFX:it-net]
 // This size adapted for a leather tarp
 // Set to 2 slender trunks as that is compatible 
 // with the "Tarp shelter" biy if you choose to use it

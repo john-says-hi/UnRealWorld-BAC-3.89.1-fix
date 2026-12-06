@@ -282,7 +282,7 @@
 [WEIGHT:100]
 [PRICE:0]
 [TYPE:wood]
-[TILEGFX:ww-furnshell2]
+[TILEGFX:ww-furnsh2]
 
 // Wood shelves
 // from ptr987

@@ -280,7 +280,7 @@
 // Arimon 3.7x: changed {Cord} to {Thin cordage}
 // Soon: Make it pausable and take forever
 
-.Adze head.  [effort:4] [phys:arms,hands]	*CARPENTRY*	/2h/  
+.Adze head. "Carving axe head" [effort:4] [phys:arms,hands]	*CARPENTRY*	/2h/  
 {Small axehead shape} [remove]
 {File} '+ for grinding the shape'
 {Whetstone} '+ for sharpening'

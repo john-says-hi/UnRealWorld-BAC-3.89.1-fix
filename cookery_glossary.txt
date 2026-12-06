@@ -148,7 +148,7 @@
 {*broad beans} 	'Broad beans'	#5#	[remove] [roast]
 {*latbread} (4) 'flatbreads to wrap cooked beans in' [remove] [roast]
 {Salo*}    'Salo added to taste'	#1#	[remove] [roast] [optional]
-[TILEGFX:it-beancake]
+[TILEGFX:it-flbread]
 [COOK_WEIGHT_DIV:1.5] 
 [SPOILAGE_DAYS:7]
 
@@ -247,7 +247,7 @@
 {Knife}	'+for preparing the meat'
 {Wooden Bowl} '+to soak cuts & herb'  
 [COOK_WEIGHT_DIV:1.5] 
-[TILEGFX:it-kebab]
+[TILEGFX:org-meatcut]
 
 
 .Hunter's Borsch. 		*COOKERY* /20/ \120\  %50%	:148:  [effort:1]
@@ -275,7 +275,7 @@
 {Seasoning}	#1.0#	[remove] [roast] [optional]
 {*berr*} '+add berries to taste' #1#	[remove] [roast] [optional]
 {Knife}	'+for slicing salo'
-[TILEGFX:it-salo]
+[TILEGFX:org-fat]
 [SPOILAGE_DAYS:220]
 //Another salt treating recipe taking days for the salt to cake.
 
@@ -485,7 +485,7 @@
 {Milk} #3#   [remove] [bake]
 {Sour Milk} #1#   [remove] [bake]
 {*egg}	(4)	  [remove] [bake]
-[TILEGFX:it-cheesebaked]
+[TILEGFX:it-chbaked]
 [COOK_WEIGHT_DIV:2] 
 [SPOILAGE_DAYS:7]
 
@@ -494,7 +494,7 @@
 {*Cheese} 	#1#   [remove] [bake]
 {Roasted*}	#2#  '+add cooked additions'	[remove] [bake]  [optional]
 {*Berries}	#2#  '+add berry toppings'	[remove] [bake]  [optional]
-[TILEGFX:it-cheesebaked]
+[TILEGFX:it-chbaked]
 [SPOILAGE_DAYS:10]
 
 .Leipajuustokeitto. *COOKERY* /20/  \90\	%20%	:148:  
@@ -512,7 +512,7 @@
 .Kebab stick. "Branch" [effort:0] [phys:hands,one-armed]  	*CARPENTRY*        /2/    [patch:10] [noquality] |-2|
 {Branch}   [remove] [patchwise] [noquality]
 {Knife}
-[TILEGFX:it-kebabst]
+[TILEGFX:bc-shaft]
 //From Nerjpez-cookery
 
 

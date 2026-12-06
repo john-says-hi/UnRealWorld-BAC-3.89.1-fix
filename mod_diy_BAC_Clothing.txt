@@ -38,7 +38,7 @@
 //	- added [nominlen]
 // 2203-05 weight used from 2.5 to 2.0
 
-.Nettle cloak.			/60/ *CLOTHCRAFT*	[effort:1] [phys:hands] [assist:2]
+.Nettle cloak.	"Cloak"		/60/ *CLOTHCRAFT*	[effort:1] [phys:hands] [assist:2]
 {Yarn}  	=10= '+Yarn'	[remove] [nominlen]
 {Nettle *}  '+Nettle Cloth'		#6.0# 	[remove]
 {Knife} <Small knife> '+A knife good for fine work'
